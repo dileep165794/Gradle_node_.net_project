@@ -1,0 +1,31 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'hipstershop'
+version = '1.0.0'
+
+// Build passes only if the JDK running Gradle is 17 or newer (lets you verify the JDK selected in Jenkins)
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+}
+
+application {
+    mainClass = 'hipstershop.AdService'
+}
+
+jar {
+    manifest { attributes 'Main-Class': 'hipstershop.AdService' }
+}
+
+// Prints the JDK actually used, so it shows up in the Jenkins console log
+tasks.register('printJdk') {
+    doLast { println "BUILD-JDK: ${System.getProperty('java.version')} (${System.getProperty('java.home')})" }
+}
+build.dependsOn 'printJdk'
